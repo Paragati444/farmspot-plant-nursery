@@ -1,0 +1,1474 @@
+INDEX.HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Nursery</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* --- Existing CSS --- */
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:white; }
+header { background-color:#4CAF50; color:white; padding:15px 30px; }
+.navbar { display:flex; justify-content:space-between; align-items:center; }
+.logo { font-size:28px; font-weight:bold; }
+.nav-buttons { display:flex; gap:10px; align-items:center; }
+.nav-buttons a { padding:8px 16px; background:white; color:green; text-decoration:none; font-weight:bold; border-radius:5px; transition:0.3s; }
+.nav-buttons a:hover { background:#45a049; color:white; }
+.hero { background-color:#e0f2f1; text-align:center; padding:60px 20px; }
+.hero h2 { font-size:36px; margin-bottom:10px; }
+.hero p { font-size:18px; }
+.container { padding:40px 20px; text-align:center; }
+.container h2 { margin-bottom:30px; }
+.product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+.product-card { border:1px solid #ddd; border-radius:10px; padding:15px; transition: transform 0.3s, box-shadow 0.3s; background-color:#fff; }
+.product-card img { width:100%; height:200px; object-fit:cover; border-radius:10px; }
+.product-card:hover { transform: translateY(-5px); box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.product-details h3 { margin:15px 0 10px; }
+.product-price { font-weight:bold; color:#4CAF50; }
+button { padding:10px 15px; background-color:#4CAF50; color:white; border:none; border-radius:5px; cursor:pointer; }
+button:hover { background-color:#45a049; }
+footer { background:#4CAF50; color:#fff; padding:40px 0 10px; margin-top:50px; text-align:center; }
+.footer-container { display:flex; flex-wrap:wrap; justify-content:space-around; max-width:1200px; margin:auto; text-align:left; }
+.footer-section { flex:1 1 250px; margin:10px; }
+.footer-section h3 { border-bottom:2px solid #fff; display:inline-block; padding-bottom:8px; margin-bottom:12px; }
+.footer-section p, .footer-section li { font-size:14px; color:#e0e0e0; margin:6px 0; }
+.footer-section ul { list-style:none; padding:0; }
+.footer-section a { color:#fff; text-decoration:none; }
+.footer-section a:hover { text-decoration:underline; }
+.footer-bottom { text-align:center; margin-top:20px; font-size:13px; color:#dcdcdc; }
+
+/* --- Cart Icon --- */
+.cart-icon {
+    font-size: 24px;
+    margin-left: 20px;
+    color: white;
+    text-decoration: none;
+    vertical-align: middle;
+    position: relative;
+}
+.cart-icon:hover { color: #b5ffbc; }
+/* Item count badge */
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="navbar">
+        <h1 class="logo">Plant Nursery</h1>
+        <nav class="nav-buttons">
+            <a href="index.html">Home</a>
+            <a href="product.html">Plants</a>
+            <a href="aboutus.html">About us</a>
+            <a href="contact.html">Contact</a>
+            <a href="signin.html">Sign In</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="cart.html" class="cart-icon" title="View Cart">🛒<span class="cart-count" id="cart-count">0</span></a>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h2>Welcome to Our Plant Nursery</h2>
+    <p>Fresh and healthy plants delivered to your doorstep.</p>
+</section>
+
+<!-- Featured Plants -->
+<section class="container">
+    <h2>Our Plants</h2>
+    <div class="product-grid">
+
+        <!-- Plant 1 -->
+        <div class="product-card">
+            <img src="images/download.jfif" alt="Ficus Plant">
+            <div class="product-details">
+                <h3>Ficus Plant</h3>
+                <p>Easy-to-grow indoor plant that purifies air.</p>
+                <p class="product-price">₹300</p>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 2 -->
+        <div class="product-card">
+            <img src="images/alovera.jfif" alt="Aloe Vera">
+            <div class="product-details">
+                <h3>Aloe Vera</h3>
+                <p>Medicinal succulent, perfect for home and office.</p>
+                <p class="product-price">₹150</p>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 3 -->
+        <div class="product-card">
+            <img src="images/Money plant.jfif" alt="Money Plant">
+            <div class="product-details">
+                <h3>Money Plant</h3>
+                <p>Symbol of good luck and prosperity.</p>
+                <p class="product-price">₹200</p>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 4 -->
+        <div class="product-card">
+            <img src="images/Snake Plant.jfif" alt="Snake Plant">
+            <div class="product-details">
+                <h3>Snake Plant</h3>
+                <p>Low-maintenance plant, improves indoor air quality.</p>
+                <p class="product-price">₹250</p>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About Us</h3>
+            <p>We provide a wide range of indoor and outdoor plants to make your surroundings greener and healthier.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Info</h3>
+            <p><strong>Address:</strong> FarmSpot Nursery, Shivaji Nagar, Pune, Maharashtra - 411005</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Email:</strong> info@plantnursery.com</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="product.html">Plants</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="signin.html">Sign In</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-bottom">© 2025 Plant Nursery. All rights reserved.</p>
+</footer>
+
+<script>
+// Simple Cart Counter
+let cartCount = 0;
+function addToCart() {
+    cartCount++;
+    document.getElementById('cart-count').innerText = cartCount;
+    alert("Item added to cart!");
+}
+</script>
+
+</body>
+</html>
+/ABOUT US/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Plant Nursery</title>
+    <link rel="stylesheet" href="About us.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Plant Nursery</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="product.html">Plants</a>
+            <a href="about.html" class="active">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="Signin.html">Sign In</a>
+            <a href="Sign up.html">Sign Up</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>About Us</h1>
+            <p>Growing greener together — learn more about our journey and mission.</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-section">
+        <div class="about-container">
+            <img src="images\About us.jfif"alt="Our Nursery">
+            <div class="about-text">
+                <h2>Welcome to FarmSpot Nursery</h2>
+                <p>We are passionate about bringing nature closer to you. Our mission is to offer high-quality plants and gardening essentials that make every home greener and fresher. Founded in Pune, we’ve been helping plant lovers and gardeners grow their green spaces with love and care.</p>
+                <p>At FarmSpot Nursery, we provide a wide range of indoor and outdoor plants, seeds, pots, and garden accessories. We believe in sustainability, organic growth, and nurturing the environment one plant at a time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Address:</strong> FarmSpot Nursery, Shivaji Nagar, Pune, Maharashtra - 411005</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Email:</strong> info@plantnursery.com</p>
+        <p>© 2025 Plant Nursery. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+
+/ABOUT US.CSS/
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+}
+
+/* Header */
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+}
+
+nav a {
+    padding: 8px 16px;
+    background-color: white;
+    color: green;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    background-color: #45a049;
+    color: white;
+}
+
+/* Hero */
+.hero {
+    background-color: #e0f2f1;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero-text h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 18px;
+}
+
+/* About Section */
+.about-section {
+    padding: 50px 20px;
+}
+
+.about-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.about-container img {
+    width: 450px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.about-text {
+    max-width: 550px;
+}
+
+.about-text h2 {
+    color: #4CAF50;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    background-color: #2e7d32;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/PRODUCT.HTML/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Nursery - Products</title>
+<link rel="stylesheet" href="Product.css">
+<style>
+/* Reset & fonts */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { background:#f5fff6; color:#333; }
+
+/* Header */
+header {
+    background-color:#2e8b57;
+    color:white;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header h1 { font-size:26px; font-weight:600; }
+
+nav.nav-buttons {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+nav.nav-buttons a {
+    text-decoration:none;
+    color:white;
+    padding:8px 12px;
+    border-radius:5px;
+    font-weight:500;
+    transition:0.3s;
+}
+nav.nav-buttons a:hover {
+    background-color:#b5ffbc;
+    color:#2e8b57;
+}
+/* Cart button */
+nav .cart-btn {
+    background-color:#256c46;
+    font-weight:600;
+}
+nav .cart-btn:hover { background-color:#1e5235; }
+
+/* Products Section */
+.container { max-width:1200px; margin:40px auto; padding:0 20px; }
+.container h2 { text-align:center; color:#2e8b57; margin-bottom:30px; }
+.product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.product-card {
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    transition:transform 0.3s;
+}
+.product-card:hover { transform:translateY(-5px); }
+.product-card img { width:100%; height:200px; object-fit:cover; }
+.product-details { padding:15px; text-align:center; }
+.product-details h3 { color:#2e8b57; margin-bottom:10px; }
+.product-details p { margin-bottom:10px; font-size:14px; }
+.product-price { font-weight:600; color:#256c46; margin-bottom:10px; }
+.add-to-cart {
+    background-color:#2e8b57;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.add-to-cart:hover { background-color:#256c46; }
+
+/* Footer */
+footer { background-color:#2e8b57; color:white; margin-top:40px; }
+.footer-container { display:flex; justify-content:space-around; flex-wrap:wrap; padding:30px; }
+.footer-section { width:250px; margin-bottom:20px; }
+.footer-section h3 { color:#b5ffbc; margin-bottom:10px; }
+.footer-section ul { list-style:none; padding:0; }
+.footer-section ul li a { color:white; text-decoration:none; transition:0.3s; }
+.footer-section ul li a:hover { color:#b5ffbc; }
+.footer-bottom { background-color:#256c46; padding:10px; text-align:center; color:white; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Plant Nursery</h1>
+    <nav class="nav-buttons">
+        <a href="index.html">Home</a>
+        <a href="product.html">Plants</a>
+        <a href="About us.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <a href="signin.html">Sign In</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="cart.html" class="cart-btn">🛒 Cart</a>
+    </nav>
+</header>
+
+<!-- Products Section -->
+<section class="container">
+    <h2>Our Plants</h2>
+    <div class="product-grid">
+
+        <!-- Plant 1 -->
+        <div class="product-card">
+            <img src="images/download.jfif" alt="Ficus Plant">
+            <div class="product-details">
+                <h3>Ficus Plant</h3>
+                <p>Easy-to-grow indoor plant that purifies air.</p>
+                <p class="product-price">₹300</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 2 -->
+        <div class="product-card">
+            <img src="images/alovera.jfif" alt="Aloe Vera">
+            <div class="product-details">
+                <h3>Aloe Vera</h3>
+                <p>Medicinal succulent, perfect for home and office.</p>
+                <p class="product-price">₹150</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 3 -->
+        <div class="product-card">
+            <img src="images/Money plant.jfif" alt="Money Plant">
+            <div class="product-details">
+                <h3>Money Plant</h3>
+                <p>Symbol of good luck and prosperity.</p>
+                <p class="product-price">₹200</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 4 -->
+        <div class="product-card">
+            <img src="images/Snake Plant.jfif" alt="Snake Plant">
+            <div class="product-details">
+                <h3>Snake Plant</h3>
+                <p>Low-maintenance plant, improves indoor air quality.</p>
+                <p class="product-price">₹250</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 5 -->
+        <div class="product-card">
+            <img src="images/peace lily.jfif" alt="Peace Lily">
+            <div class="product-details">
+                <h3>Peace Lily</h3>
+                <p>Beautiful flowering plant that purifies indoor air.</p>
+                <p class="product-price">₹350</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 6 -->
+        <div class="product-card">
+            <img src="images/cactus Plant.jfif" alt="Cactus">
+            <div class="product-details">
+                <h3>Cactus</h3>
+                <p>Small and decorative plant, requires minimal water.</p>
+                <p class="product-price">₹120</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 7 -->
+        <div class="product-card">
+            <img src="images/orchid.jfif" alt="Orchid">
+            <div class="product-details">
+                <h3>Orchid</h3>
+                <p>Elegant flowering plant for homes and offices.</p>
+                <p class="product-price">₹400</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 8 -->
+        <div class="product-card">
+            <img src="images/Lavender.jfif" alt="Lavender">
+            <div class="product-details">
+                <h3>Lavender</h3>
+                <p>Fragrant plant, perfect for garden or balcony.</p>
+                <p class="product-price">₹180</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 9 -->
+        <div class="product-card">
+            <img src="images/bamboo plant.jfif" alt="Bamboo Plant">
+            <div class="product-details">
+                <h3>Bamboo Plant</h3>
+                <p>Symbol of good luck, easy to grow indoors.</p>
+                <p class="product-price">₹220</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Plant 10 -->
+        <div class="product-card">
+            <img src="images/Rose Plant.jfif" alt="Rose Plant">
+            <div class="product-details">
+                <h3>Rose Plant</h3>
+                <p>Colorful flowering plant, brightens up any garden.</p>
+                <p class="product-price">₹300</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About Us</h3>
+            <p>We provide a wide range of indoor and outdoor plants to make your surroundings greener and healthier.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Info</h3>
+            <p><strong>Address:</strong> FarmSpot Nursery, Shivaji Nagar, Pune, Maharashtra - 411005</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Email:</strong> info@plantnursery.com</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="product.html">Plants</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="signin.html">Sign In</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">© 2025 Plant Nursery. All rights reserved.</div>
+</footer>
+
+<!-- JS for Add to Cart Alert -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const buttons = document.querySelectorAll(".add-to-cart");
+    buttons.forEach(button => {
+        button.addEventListener("click", function() {
+            const productName = this.parentElement.querySelector("h3").textContent;
+            alert(productName + " added to cart!");
+        });
+    });
+});
+</script>
+
+</body>
+</html>
+/CONTACT.HTML/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Plant Nursery</title>
+    <link rel="stylesheet" href="Contact.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Plant Nursery</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="product.html">Plants</a>
+            <a href="About us.html">About us</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="Signin.html">Sign In</a>
+            <a href="Sign up.html">Sign Up</a>     
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Contact Us</h1>
+            <p>Have questions or need support? Fill out the form below and we’ll get back to you promptly.</p>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-form-section">
+        <div class="form-container">
+            <h2>Send a Message</h2>
+            <form action="#" method="POST">
+                <div class="input-group">
+                    <input type="text" name="name" required>
+                    <label>Your Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" required>
+                    <label>Your Email</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" name="subject" required>
+                    <label>Subject</label>
+                </div>
+                <div class="input-group">
+                    <textarea name="message" required></textarea>
+                    <label>Your Message</label>
+                </div>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-info">
+        <h2>Get In Touch</h2>
+        <div class="info-container">
+            <div class="info-box">
+                <h3>📍 Address</h3>
+                <p>FarmSpot Nursery, Shivaji Nagar, Pune, Maharashtra - 411005</p>
+            </div>
+            <div class="info-box">
+                <h3>📞 Phone</h3>
+                <p>+91 98765 43210</p>
+            </div>
+            <div class="info-box">
+                <h3>📧 Email</h3>
+                <p>info@plantnursery.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Address:</strong> FarmSpot Nursery, Shivaji Nagar, Pune, Maharashtra - 411005</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Email:</strong> info@plantnursery.com</p>
+        <p>© 2025 Plant Nursery. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+/CONTACT.CSS/
+/* General */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+}
+
+/* Header */
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    gap: 10px;
+}
+
+nav a {
+    padding: 8px 16px;
+    background-color: white;
+    color: green;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    background-color: #45a049;
+    color: white;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #e0f2f1;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero-text h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 18px;
+}
+
+/* Contact Form Section */
+.contact-form-section {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    max-width: 500px;
+    width: 100%;
+}
+
+.form-container h2 {
+    margin-bottom: 25px;
+    color: #4CAF50;
+    text-align: center;
+}
+
+/* Input Groups */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    font-size: 16px;
+    resize: none;
+}
+
+.input-group label {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: gray;
+    font-size: 14px;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+/* Floating Label Effect */
+.input-group input:focus + label,
+.input-group input:valid + label,
+.input-group textarea:focus + label,
+.input-group textarea:valid + label {
+    top: -8px;
+    left: 10px;
+    background-color: #fff;
+    padding: 0 5px;
+    color: #4CAF50;
+    font-size: 12px;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Contact Info */
+.contact-info {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #f9f9f9;
+}
+
+.contact-info h2 {
+    color: #4CAF50;
+    margin-bottom: 30px;
+}
+
+.info-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.info-box {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px 30px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    width: 250px;
+}
+
+.info-box h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+    background-color: #2e7d32;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+/CART PAGE/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Nursery - Cart</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #f5fff6; color: #333; }
+    header { background-color: #2e8b57; color: #fff; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 26px; font-weight: 600; }
+    nav a { color: white; text-decoration: none; margin-left: 25px; font-weight: 500; transition: color 0.3s; }
+    nav a:hover { color: #b5ffbc; }
+
+    .cart-container { max-width: 1000px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .cart-container h2 { text-align: center; color: #2e8b57; margin-bottom: 25px; }
+    .cart-items { display: flex; flex-direction: column; gap: 20px; }
+    .cart-item { display: flex; align-items: center; background: #f9f9f9; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+    .cart-item:hover { transform: scale(1.02); }
+    .cart-item img { width: 150px; height: 150px; object-fit: cover; }
+    .item-details { flex: 1; padding: 20px; }
+    .item-details h3 { color: #2e8b57; margin-bottom: 10px; }
+    .remove-btn { background-color: #ff4b4b; border: none; color: white; padding: 8px 15px; border-radius: 5px; cursor: pointer; transition: background 0.3s; }
+    .remove-btn:hover { background-color: #e43b3b; }
+
+    .cart-summary { text-align: right; margin-top: 25px; }
+    .cart-summary h3 { font-size: 22px; color: #333; margin-bottom: 15px; }
+    .checkout-btn { background-color: #2e8b57; color: white; border: none; padding: 10px 25px; border-radius: 5px; font-size: 16px; cursor: pointer; transition: background 0.3s; }
+    .checkout-btn:hover { background-color: #256c46; }
+
+    footer { text-align: center; background-color: #2e8b57; color: white; padding: 15px; margin-top: 40px; }
+
+    @media (max-width: 768px) {
+        .cart-item { flex-direction: column; text-align: center; }
+        .cart-item img { width: 100%; }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Plant Nursery</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="signin.html">Sign In</a>
+        <a href="signup.html">Sign Up</a>
+    </nav>
+</header>
+
+<section class="cart-container">
+    <h2>Your Cart</h2>
+
+    <div class="cart-items" id="cart-items">
+        <div class="cart-item">
+            <img src="images/Snake Plant.jfif"  alt="Snake Plant">
+            <div class="item-details">
+                <h3>Snake Plant</h3>
+                <p>Quantity: 1</p>
+                <p>Price: 500</p>
+                <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+            </div>
+        </div>
+
+        <div class="cart-item">
+            <img src="images/Money plant.jfif" alt="Money Plant">
+            <div class="item-details">
+                <h3>Money Plant</h3>
+                <p>Quantity: 2</p>
+                <p>Price: 1000</p>
+                <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-summary">
+        <h3 id="total">Total: ₹1500</h3>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Payment</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Plant Nursery All rights reserved.</p>
+</footer>
+
+<script>
+function removeItem(button) {
+    let item = button.closest('.cart-item');
+    item.remove();
+    updateTotal();
+}
+
+function updateTotal() {
+    let items = document.querySelectorAll('.cart-item');
+    let total = 0;
+    items.forEach(item => {
+        let price = parseInt(item.querySelector('p:nth-of-type(2)').innerText.replace('Price: ',''));
+        total += price;
+    });
+    document.getElementById('total').innerText = "Total: ₹" + total;
+}
+
+function checkout() {
+    let cartData = [];
+    document.querySelectorAll('.cart-item').forEach(item => {
+        cartData.push({
+            name: item.querySelector('h3').innerText,
+            quantity: item.querySelector('p:nth-of-type(1)').innerText.split(': ')[1],
+            price: item.querySelector('p:nth-of-type(2)').innerText.split(': ')[1]
+        });
+    });
+    localStorage.setItem('cart', JSON.stringify(cartData));
+    window.location.href = "payment.html";
+}
+</script>
+
+</body>
+</html>
+
+/PAYMENT/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Nursery - Payment</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body {background:#f5fff6; color:#333;}
+
+    /* Header */
+    header {
+        background-color:#2e8b57;
+        color:white;
+        padding:20px 50px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+    header h1 {font-size:26px; font-weight:600;}
+    nav a {
+        color:white;
+        text-decoration:none;
+        margin-left:25px;
+        font-weight:500;
+        transition:0.3s;
+    }
+    nav a:hover {color:#b5ffbc;}
+
+    /* Payment Section */
+    .payment-container {
+        max-width:700px;
+        margin:40px auto;
+        background:white;
+        padding:30px;
+        border-radius:12px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    .payment-container h2 {
+        text-align:center;
+        color:#2e8b57;
+        margin-bottom:25px;
+    }
+    .cart-item {
+        display:flex;
+        justify-content:space-between;
+        margin-bottom:15px;
+        padding:10px;
+        border-bottom:1px solid #ddd;
+    }
+    .cart-item p {margin:0;}
+    .total {
+        text-align:right;
+        font-size:20px;
+        margin-top:20px;
+        color:#2e8b57;
+        font-weight:600;
+    }
+    .pay-btn {
+        background-color:#2e8b57;
+        color:white;
+        border:none;
+        padding:10px 25px;
+        border-radius:5px;
+        cursor:pointer;
+        font-size:16px;
+        margin-top:20px;
+        width:100%;
+    }
+    .pay-btn:hover {background-color:#256c46;}
+
+    /* Footer */
+    footer {
+        background-color:#2e8b57;
+        color:white;
+        margin-top:40px;
+    }
+    .footer-container {
+        display:flex;
+        justify-content:space-around;
+        flex-wrap:wrap;
+        padding:30px;
+    }
+    .footer-section {
+        width:250px;
+        margin-bottom:20px;
+    }
+    .footer-section h3 {
+        color:#b5ffbc;
+        margin-bottom:10px;
+    }
+    .footer-section ul {
+        list-style:none;
+        padding:0;
+    }
+    .footer-section ul li a {
+        color:white;
+        text-decoration:none;
+        transition:0.3s;
+    }
+    .footer-section ul li a:hover {
+        color:#b5ffbc;
+    }
+    .footer-bottom {
+        background-color:#256c46;
+        padding:10px;
+        text-align:center;
+        color:white;
+    }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Plant Nursery</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Product.html">Product</a>
+        <a href="cart.html">Cart</a>
+        <a href="signin.html">Sign In</a>
+        <a href="signup.html">Sign Up</a>
+    </nav>
+</header>
+
+<!-- Payment Section -->
+<section class="payment-container">
+    <h2>Payment Details</h2>
+    <div id="payment-items"></div>
+    <div class="total" id="total"></div>
+    <button class="pay-btn" onclick="payNow()">Pay Now</button>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About Us</h3>
+            <p>We provide a wide range of indoor and outdoor plants to make your surroundings greener and healthier.</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact Info</h3>
+            <p><strong>Address:</strong> FarmSpot Nursery, Shivaji Nagar, Pune, Maharashtra - 411005</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Email:</strong> info@plantnursery.com</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Product.html">Plant</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="signin.html">Sign In</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Plant Nursery. All rights reserved.
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let container = document.getElementById('payment-items');
+    let totalPrice = 0;
+
+    cart.forEach(item => {
+        let itemDiv = document.createElement('div');
+        itemDiv.classList.add('cart-item');
+        itemDiv.innerHTML = `<p>${item.name} (x${item.quantity})</p><p>₹${item.price * item.quantity}</p>`;
+        container.appendChild(itemDiv);
+        totalPrice += item.price * item.quantity;
+    });
+
+    document.getElementById('total').innerText = "Total: ₹" + totalPrice;
+}
+
+function payNow() {
+    alert("Payment Successful! 🌿 Thank you for shopping with Plant Nursery.");
+    localStorage.removeItem('cart');
+    window.location.href = "index.html";
+}
+
+window.onload = loadCart;
+</script>
+
+</body>
+</html>
+
+/SIGN UP/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+<link rel="stylesheet" href="Sign Up.css">
+</head>
+<body>
+    <div class="signup-container">
+        <h2>Sign Up</h2>
+        <form id="signupForm">
+            <input type="text" id="fullname" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+        <p>Already have an account? <a href="#">Login</a></p>
+    </div>
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            // Values घेणे
+            var name = document.getElementById("fullname").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+
+            // Password check
+            if (password !== confirmPassword) {
+                alert("Passwords do not match! Please recheck.");
+                event.preventDefault(); 
+                return;
+            }
+
+            
+            alert("Sign Up successful!\nName: " + name + "\nEmail: " + email);
+        });
+    </script>
+</body>
+</html>
+/sIGN UP.CSS/
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.signup-container {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px #45a049;
+    width: 350px;
+    text-align: center;
+}
+
+.signup-container h2 {
+    margin-bottom: 20px;
+    color: #45a049;
+}
+
+.signup-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.signup-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #45a049;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.signup-container button:hover {
+    background-color: #45a049;
+}
+
+.signup-container p {
+    margin-top: 15px;
+}
+
+.signup-container a {
+    color: #45a049;
+    text-decoration: none;
+}
+
+.signup-container a:hover {
+    text-decoration: underline;
+}
+
+/SIGN IN.HTML/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="Signin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Login</h2>
+            <form id="loginForm" method="POST">
+                <div class="input-group">
+                    <input type="email" id="email" name="email" required placeholder=" ">
+                    <label>Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" name="password" required placeholder=" ">
+                    <label>Password</label>
+                </div>
+                <button type="submit">Login</button>
+                <p class="signup-link">Don't have an account? <a href="sign.html">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Login form validation
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // form submit होऊ देऊ नका
+            
+            var email = document.getElementById("email").value.trim();
+            var password = document.getElementById("password").value.trim();
+
+            if (email === "" || password === "") {
+                alert("Please fill in both Email and Password.");
+                return;
+            }
+
+            // Simple success message
+            alert("Login successful!\nEmail: " + email);
+        });
+    </script>
+
+</body>
+</html>
+/sIGN IN.CSS/
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Body */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #45a049, #8bc34a);
+}
+
+/* Login Container */
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+/* Login Box */
+.login-box {
+    background: #fff;
+    padding: 50px 30px;
+    border-radius: 15px;
+    box-shadow: 0 20px 50px rgba(69, 160, 73, 0.4);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Labels Animation */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group label {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #fff;
+    padding: 0 5px;
+    color: #aaa;
+    font-weight: 500;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 10px;
+    font-size: 13px;
+    color: #45a049;
+}
+
+/* Input Focus Shadow */
+.input-group input:focus {
+    border-color: #45a049;
+    box-shadow: 0 0 5px rgba(69, 160, 73, 0.5);
+}
+
+/* Login Button */
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #45a049, #8bc34a);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(69, 160, 73, 0.4);
+}
+
+/* Sign Up Link */
+.signup-link {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.signup-link a {
+    color: #45a049;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-box {
+        padding: 40px 20px;
+    }
+}
+
